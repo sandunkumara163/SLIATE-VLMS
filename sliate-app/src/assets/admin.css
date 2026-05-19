@@ -1,0 +1,597 @@
+/* ==============================================
+   ADMIN DASHBOARD STYLES
+============================================== */
+.admin-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background-color: #f3f4f6; /* Lassan ash paata background ekak */
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* --- SIDEBAR --- */
+.admin-sidebar {
+  width: 260px;
+  background-color: #001f4d; /* SLIATE blue */
+  color: white;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+  z-index: 100;
+}
+
+.sidebar-header {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-logo {
+  width: 40px;
+  height: 40px;
+}
+
+.sidebar-header h2 {
+  font-size: 1.2rem;
+  margin: 0;
+  color: #d4af37; /* Gold */
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 20px 0;
+  margin: 0;
+  flex: 1;
+}
+
+.sidebar-menu li {
+  padding: 15px 25px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 1rem;
+  transition: all 0.3s;
+  border-left: 4px solid transparent;
+}
+
+.sidebar-menu li:hover {
+  background-color: rgba(255,255,255,0.05);
+  border-left-color: #d4af37;
+}
+
+.sidebar-menu li.active {
+  background-color: rgba(212, 175, 55, 0.1);
+  border-left-color: #d4af37;
+  color: #d4af37;
+  font-weight: 600;
+}
+
+.sidebar-footer {
+  padding: 20px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: all 0.3s;
+}
+
+.sidebar-footer:hover {
+  color: #ff4d4d; /* Red on hover for logout */
+}
+
+/* --- MAIN CONTENT AREA --- */
+.admin-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.admin-topbar {
+  background-color: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.topbar-title h1 {
+  font-size: 1.5rem;
+  color: #111827;
+  margin-bottom: 5px;
+}
+
+.topbar-title p {
+  color: #6b7280;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.topbar-profile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.notification-bell {
+  position: relative;
+  font-size: 1.2rem;
+  color: #4b5563;
+  cursor: pointer;
+}
+
+.notification-bell .badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: #ef4444;
+  color: white;
+  font-size: 0.7rem;
+  padding: 2px 5px;
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+.profile-circle {
+  width: 40px;
+  height: 40px;
+  background-color: #d4af37;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #001f4d;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* --- DASHBOARD WIDGETS --- */
+.dashboard-content {
+  padding: 30px;
+}
+
+.stat-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+  transition: transform 0.3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+}
+
+.stat-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+}
+
+.stat-details h3 {
+  font-size: 1.8rem;
+  margin: 0 0 5px 0;
+  color: #111827;
+}
+
+.stat-details p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* Bar chart ekata wadi idak denawa */
+  gap: 20px;
+}
+
+.chart-container {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.chart-container h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #374151;
+  font-size: 1.1rem;
+  border-bottom: 1px solid #f3f4f6;
+  padding-bottom: 10px;
+}
+
+/* ==============================================
+   ADMIN MODAL (POPUP FORM) STYLES
+============================================== */
+.admin-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.admin-modal {
+  background: white;
+  width: 90%;
+  max-width: 500px;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.3s ease-out;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.admin-modal h2 {
+  margin-top: 0;
+  color: #001f4d;
+  border-bottom: 2px solid #f3f4f6;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+
+.admin-form-group {
+  margin-bottom: 15px;
+}
+
+.admin-form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #374151;
+  font-size: 0.9rem;
+}
+
+.admin-form-group input,
+.admin-form-group select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.admin-form-group input:focus,
+.admin-form-group select:focus {
+  border-color: #d4af37;
+}
+
+.admin-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.admin-modal-actions button {
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-cancel {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.btn-cancel:hover {
+  background: #e5e7eb;
+}
+
+.btn-save {
+  background: #001f4d;
+  color: white;
+}
+
+.btn-save:hover {
+  background: #003380;
+}
+
+.form-alert {
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.form-alert.success { background: #dcfce7; color: #16a34a; }
+.form-alert.error { background: #fee2e2; color: #dc2626; }
+
+
+/* ==============================================
+   WENAS KALA: MOBILE RESPONSIVE FIXES
+============================================== */
+@media (max-width: 992px) {
+    .admin-layout {
+        flex-direction: column;
+    }
+
+    /* 1. Sidebar eka udama Fixed Bar ekak karanawa */
+    .admin-sidebar {
+        width: 100% !important;
+        height: auto !important;
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        padding: 10px 0 0 0;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .sidebar-header {
+        padding: 10px 20px;
+        margin-bottom: 5px;
+        border-bottom: none;
+    }
+
+    /* 2. Logout button eka Top-Right walata damma */
+    .sidebar-footer {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        padding: 8px 15px;
+        background: #dc2626; /* Rathu paata */
+        color: white;
+        border-radius: 6px;
+        border-top: none;
+        font-size: 0.9rem;
+        font-weight: bold;
+    }
+
+    .sidebar-footer:hover {
+        color: white;
+        background: #b91c1c;
+    }
+
+    /* 3. Menu items Sideways Swipe karanna puluwan widihata (UPDATE KALA) */
+    .sidebar-menu {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 0 15px 12px 15px;
+        gap: 10px;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    /* WENAS KALA: Scrollbar eka lassanata pennanawa */
+    .sidebar-menu::-webkit-scrollbar {
+        height: 5px;
+        display: block; 
+    }
+
+    .sidebar-menu::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        margin: 0 15px;
+    }
+
+    .sidebar-menu::-webkit-scrollbar-thumb {
+        background: #d4af37; /* Gold color */
+        border-radius: 10px;
+    }
+
+    .sidebar-menu li {
+        flex: 0 0 auto; /* ALUTH: Items ekata eka happila kapaala yanne nathi wenna */
+        padding: 8px 18px;
+        border-left: none;
+        font-size: 0.95rem;
+        background: rgba(255,255,255,0.08); /* Podi background button gathiyak */
+        border-radius: 8px;
+    }
+
+    .sidebar-menu li:hover {
+        background: rgba(255,255,255,0.15);
+        border-left: none;
+    }
+
+    .sidebar-menu li.active {
+        background-color: #d4af37; /* Active eka full gold wenawa */
+        color: #001f4d;
+        border-left: none;
+        border-bottom: none;
+        font-weight: bold;
+    }
+
+    /* 4. Main content eka top bar ekata yatin penna margin ekak dunna */
+    .admin-main {
+        margin-top: 130px !important; /* Sidebar height eka anuwa */
+        padding: 15px !important;
+    }
+
+    .admin-topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 15px;
+        border-radius: 8px;
+    }
+
+    .topbar-profile {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    /* 5. Dashboard Cards & Charts column 1k karanawa */
+    .stat-cards-grid, .charts-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* 6. Responsive Tables (Card View for Mobile) */
+    table, thead, tbody, th, td, tr {
+        display: block !important;
+        width: 100% !important;
+        white-space: normal !important; /* Text wrap wenna denawa */
+    }
+    
+    thead tr {
+        display: none !important; /* Headers hide karanawa */
+    }
+    
+    tr {
+        margin-bottom: 15px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 10px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    
+    td {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center;
+        text-align: right;
+        padding: 10px !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+        border-top: none !important;
+        font-size: 0.9rem;
+    }
+    
+    td:last-child {
+        border-bottom: none !important;
+        justify-content: center !important;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-top: 15px !important;
+    }
+    
+    /* JSX eke dapu data-label eka CSS walin pennanawa */
+    td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #0f172a;
+        text-align: left;
+        flex-basis: 40%;
+    }
+    
+    td[data-label="Actions"]::before {
+        display: none; /* Action column ekata label oni na */
+    }
+    /* ==========================================
+       FIX: User Management & Applications Filters
+       ========================================== */
+    .dashboard-content > div[style*="justify-content: space-between"] {
+        flex-direction: column;
+        align-items: stretch !important;
+    }
+    
+    .dashboard-content > div[style*="justify-content: space-between"] > div {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px !important;
+    }
+    
+    .dashboard-content > div[style*="justify-content: space-between"] > div > div,
+    .dashboard-content > div[style*="justify-content: space-between"] > div > select,
+    .dashboard-content > div[style*="justify-content: space-between"] > div > button,
+    .dashboard-content > div[style*="justify-content: space-between"] > div input {
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    /* ==========================================
+       FIX: Settings Page Grids & Inputs (UPDATED)
+       ========================================== */
+    /* 1. Academic Year, Semester, Date Grid eka Column 1k kirima */
+    form > div[style*="grid-template-columns: 1fr 1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+    }
+
+    /* 2. Payment Rates Container Header (Add Row button eka) */
+    form > div:nth-child(2) > div:first-child {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+    }
+
+    form > div:nth-child(2) > div:first-child button {
+        width: auto !important; /* Button eka full width wena eka nawaththanawa */
+    }
+
+    /* 3. Payment Rates wala eka eka Row eka (Criteria & Rate Inputs) */
+    form > div:nth-child(2) > div:not(:first-child) {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        background: #f1f5f9 !important;
+        padding: 15px !important;
+        border-radius: 8px !important;
+        border: 1px solid #cbd5e1 !important;
+        margin-bottom: 15px !important;
+    }
+
+    /* 4. Inputs saha Delete button eka full width kirima */
+    form > div:nth-child(2) > div:not(:first-child) input,
+    form > div:nth-child(2) > div:not(:first-child) button {
+        width: 100% !important;
+        flex: none !important; /* Inline flex values ain karanawa */
+        margin-bottom: 10px !important;
+        box-sizing: border-box !important;
+    }
+    
+    form > div:nth-child(2) > div:not(:first-child) button {
+        margin-bottom: 0 !important;
+    }
+
+    /* 2. Payment Rates Row eka (Criteria & Rate) Column kirima */
+    form > div > div[style*="marginBottom: 10px"] {
+        flex-direction: column;
+        padding: 15px;
+        background: #f1f5f9;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+    }
+    
+    form > div > div[style*="marginBottom: 10px"] input,
+    form > div > div[style*="marginBottom: 10px"] button {
+        width: 100% !important;
+        margin-bottom: 8px;
+        box-sizing: border-box;
+    }
+}
