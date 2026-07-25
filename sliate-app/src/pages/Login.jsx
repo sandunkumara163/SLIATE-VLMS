@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import ThemeToggle from '../components/ThemeToggle';
 import { Link, useNavigate } from 'react-router-dom';
 import '../assets/style.css'; 
 
@@ -80,18 +81,36 @@ function Login() {
             </div>
           </div>
           
-          {/* --- ALUTH: Menu eka open nam 'active' class eka add wenawa --- */}
-          <div className={`nav-links ${isMobileMenuOpen ? 'active' : ''}`}>
-            {/* onClick damma link ekak obuwama menu eka auto close wenna */}
-            <Link to="/" onClick={() => setIsMobileMenuOpen(false)}>Home</Link>
-            <a href="/#about" onClick={() => setIsMobileMenuOpen(false)}>About</a>
-            <a href="/#gallery" onClick={() => setIsMobileMenuOpen(false)}>Gallery</a>
-            <Link to="/vacancies" onClick={() => setIsMobileMenuOpen(false)}>Vacancies</Link>
+          <div className="nav-links">
+            <Link to="/">Home</Link>
+            <a href="/#about">About</a>
+            <a href="/#gallery">Gallery</a>
+            <Link to="/vacancies">Vacancies</Link>
           </div>
           
-          <div className={`nav-btn-container ${isMobileMenuOpen ? 'active' : ''}`}>
-            <Link to="/login" className="login-btn-modern" onClick={() => setIsMobileMenuOpen(false)}>Login Portal</Link>
+          <div className="nav-btn-container">
+            <Link to="/login" className="login-btn-modern">Login Portal</Link>
+          
+            <ThemeToggle />
           </div>
+
+          {/* Mobile Sidebar (Phone ekedi slide wela ena eka) */}
+          <div className={`nav-sidebar ${isMobileMenuOpen ? 'open' : ''}`}>
+            <div className="sidebar-top">
+              <img src="/images/logo.png" alt="SLIATE" className="sidebar-logo-img" />
+              <span className="close-sidebar" onClick={() => setIsMobileMenuOpen(false)}>×</span>
+            </div>
+            <div className="nav-links-container">
+              <Link to="/" onClick={() => setIsMobileMenuOpen(false)}>Home</Link>
+              <a href="/#about" onClick={() => setIsMobileMenuOpen(false)}>About</a>
+              <a href="/#gallery" onClick={() => setIsMobileMenuOpen(false)}>Gallery</a>
+              <Link to="/vacancies" onClick={() => setIsMobileMenuOpen(false)}>Vacancies</Link> 
+              <Link to="/login" className="sidebar-login-btn" onClick={() => setIsMobileMenuOpen(false)}>Login Portal</Link>
+            </div>
+          </div>
+
+          {/* Mobile Overlay */}
+          {isMobileMenuOpen && <div className="menu-overlay" onClick={() => setIsMobileMenuOpen(false)}></div>}
           
         </div>
       </nav>
@@ -146,11 +165,11 @@ function Login() {
                 <span className="checkmark"></span>
                 Remember me
               </label>
-              <a href="#" className="forgot-psw">Forgot password?</a>
+              <a href="mailto:info@sliate.lk?subject=Password Reset Request" className="forgot-psw">Forgot password?</a>
             </div>
 
             <div className="btn-group2">
-              <button type="reset" className="btn-outline">Clear</button>
+              <button type="reset" className="btn-primary" style={{ backgroundColor: "#ffffff", color: "#001f4d", border: "1px solid #cbd5e1", marginRight: "15px" }}>Clear</button>
               <button type="submit" className="btn-primary">Sign In</button>
             </div>
           </form>

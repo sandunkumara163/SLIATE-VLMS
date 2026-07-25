@@ -17,8 +17,8 @@ exports.getSettings = async (req, res) => {
 // 2. UPDATE SETTINGS (Oyaa ewapu 100% hari code eka)
 exports.updateSettings = async (req, res) => {
     try {
-        const { year, semester, closingDate, paymentRates } = req.body;
-        let updateData = { year, semester, closingDate };
+        const { year, semester, closingDate, paymentRates, penalty15Min, penalty30Min, enableAutomatedEmails, approvalEmailTemplate, rejectionEmailTemplate, isMaintenanceMode } = req.body;
+        let updateData = { year, semester, closingDate, penalty15Min, penalty30Min, enableAutomatedEmails, approvalEmailTemplate, rejectionEmailTemplate, isMaintenanceMode };
 
         // Frontend eken form data eddi array eka JSON string ekak widihata enne
         if (paymentRates) {

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import ThemeToggle from '../components/ThemeToggle';
 import { Link } from 'react-router-dom';
 import '../assets/style.css'; 
 
@@ -8,16 +9,16 @@ function Home() {
   const [scrolled, setScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  // --- ALUTH: News bar ekata data ganna state eka ---
+
   const [newsText, setNewsText] = useState("Loading latest updates...");
 
-  // API eken settings genna ganna effect eka
+  
   useEffect(() => {
     fetch('http://localhost:5000/api/auth/settings/gazette')
       .then(res => res.json())
       .then(data => {
         if (data && data.year && data.semester) {
-          // Admin save karapu data walin lassanata text eka hadanawa
+          
           setNewsText(`🚨 New Vacancies Updated for Visiting Lecturers — Academic Year ${data.year} (${data.semester}). Apply on or before ${data.closingDate}! 🚨`);
         } else {
           setNewsText("New vacancies updated for Visiting Lecturers. Check the Vacancies portal for more info.");
@@ -29,7 +30,7 @@ function Home() {
       });
   }, []);
 
-  // Scroll animations effect eka
+  
   useEffect(() => {
     const handleScroll = () => {
       setShowTopBtn(window.scrollY > 300);
@@ -79,6 +80,8 @@ function Home() {
           </div>
           <div className="nav-btn-container">
             <Link to="/login" className="login-btn-modern">Login Portal</Link>
+          
+            <ThemeToggle />
           </div>
           {/* ========================================================= */}
 

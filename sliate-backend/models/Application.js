@@ -17,9 +17,20 @@ const applicationSchema = new mongoose.Schema({
     highestQualification: { type: String, required: true }, // Min: Management Special Degree
     specialization: { type: String, required: true },
     experienceYears: { type: Number, required: true },
+    experienceMonths: { type: Number, default: 0 },
     
-    subjects: { type: String, required: true },
+    subjects: { type: String, required: false }, // Backward compatibility
     departments: [{ type: String }], // HNDIT, HNDA, etc.
+    departmentSubjects: [{
+        department: { type: String, required: true },
+        subjects: [{ type: String }],
+        status: { type: String, default: 'Pending' }, // Pending, Shortlisted, Approved, Rejected
+        rejectionReason: { type: String, default: '' },
+        interviewMarks: { type: Number, default: 0 },
+        interviewStatus: { type: String, default: 'Pending' }, // Pending, Passed, Failed
+        interviewFailReason: { type: String, default: '' },
+        interviewDate: { type: Date }
+    }],
     cvFile: { type: String, required: true }, 
 
     // --- ALUTH: Apply karana Campus eka ---
@@ -34,6 +45,24 @@ const applicationSchema = new mongoose.Schema({
     
     // ALUTH: Rejection reason eka save wenna meka danna oni
     rejectionReason: {
+        type: String,
+        default: ''
+    },
+
+    // ALUTH: Interview Features
+    interviewMarks: {
+        type: Number,
+        default: 0
+    },
+    interviewStatus: {
+        type: String,
+        default: 'Pending' // Pending, Passed, Failed
+    },
+    interviewFailReason: {
+        type: String,
+        default: ''
+    },
+    referenceNumber: {
         type: String,
         default: ''
     }

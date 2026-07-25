@@ -6,24 +6,24 @@ import LecturerDash from './pages/LecturerDash';
 import AdminDash from './pages/AdminDash';       
 import RegistrarDash from './pages/RegistrarDash'; 
 import ProtectedRoute from './components/ProtectedRoute'; 
-
-// ---- ALUTH PAGES DEKA IMPORT KIRIMA ----
 import Vacancies from './pages/Vacancies'; 
 import ApplicationForm from './pages/ApplicationForm';
+
+// --- ALUTHIN: ChatWidget eka import kirima ---
+import ChatWidget from './components/ChatWidget'; 
 
 function App() {
   return (
     <Router>
       <Routes>
-        {/* Public Routes (Ona kenekta yanna puluwan) */}
+        {/* Public Routes */}
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         
-        {/* ---- ALUTH ROUTES DEKA METHANATA DANNA ---- */}
         <Route path="/vacancies" element={<Vacancies />} />
         <Route path="/apply" element={<ApplicationForm />} />
 
-        {/* Protected Routes (Role eka anuwa yanna puluwan ewa) */}
+        {/* Protected Routes */}
         <Route 
           path="/hodDash" 
           element={
@@ -57,6 +57,11 @@ function App() {
           } 
         />
       </Routes>
+
+      {/* --- ALUTHIN: ChatWidget eka Routes walin pallaha danna --- */}
+      {/* Mehema dammama hama page ekema bottom-right wala eka penawa */}
+      <ChatWidget />
+      
     </Router>
   );
 }

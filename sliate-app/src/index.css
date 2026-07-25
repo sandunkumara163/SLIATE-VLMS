@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* LIGHT THEME (Default) */
+:root {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #f1f5f9;
+  --card-bg: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --sidebar-bg: #001f4d;
+  --sidebar-text: #ffffff;
+  --sidebar-hover: #003380;
+  --sidebar-active: #d4af37;
+  --border-color: #e2e8f0;
+  --accent-blue: #0284c7;
+  --accent-green: #16a34a;
+  --accent-red: #dc2626;
+  --accent-yellow: #ca8a04;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* CINEMATIC DARK THEME */
+[data-theme='dark'] {
+  --bg-primary: #0b1121;     /* Deep Navy/Slate Background */
+  --bg-secondary: #111827;   /* Slightly lighter slate */
+  --card-bg: #1e293b;        /* Card Background */
+  --text-primary: #f8fafc;   /* White text */
+  --text-secondary: #94a3b8; /* Light grey text */
+  --sidebar-bg: #040914;     /* Ultra dark sidebar */
+  --sidebar-text: #e2e8f0;
+  --sidebar-hover: #1e293b;
+  --sidebar-active: #d4af37;
+  --border-color: #334155;   /* Dark borders */
+  --accent-blue: #38bdf8;
+  --accent-green: #4ade80;
+  --accent-red: #f87171;
+  --accent-yellow: #facc15;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+}
+
+/* Base Body Styles */
+body {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Common Overrides */
+input, select, textarea {
+  background-color: var(--card-bg) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+table {
+  color: var(--text-primary);
+}
+
+th {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+  border-bottom: 2px solid var(--border-color) !important;
+}
+
+td {
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+.dashboard-container {
+  background-color: var(--bg-primary);
+}
+
+.dashboard-content {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.sidebar {
+  background-color: var(--sidebar-bg) !important;
+  border-right: 1px solid var(--border-color);
+}
+
+.sidebar li {
+  color: var(--sidebar-text) !important;
+}
+
+.sidebar li:hover {
+  background-color: var(--sidebar-hover) !important;
+}
+
+.sidebar li.active {
+  color: var(--sidebar-active) !important;
+  border-left: 4px solid var(--sidebar-active) !important;
+  background-color: var(--sidebar-hover) !important;
+}
+
+.header {
+  background-color: var(--card-bg) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}

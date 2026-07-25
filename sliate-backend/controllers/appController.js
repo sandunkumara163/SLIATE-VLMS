@@ -4,33 +4,62 @@ const Application = require('../models/Application');
 exports.submitApplication = async (req, res) => {
     try {
         // Frontend eken ena data tika gannawa
-        const { nic, targetATI, department } = req.body;
+        const { nic, targetATI, departments } = req.body;
+        
+        let parsedDepartments = [];
+        let parsedDepartmentSubjects = [];
 
-        // 1. NIC, ATI, saha Department 3ma ekama thiyena application ekak kalin thiyenawada balanawa
-        const existingApp = await Application.findOne({ 
-            nic: nic, 
-            targetATI: targetATI, 
-            departments: department // departments array eke me department eka thiyenawada balanawa
-        });
-
-        if (existingApp) {
-            return res.status(400).json({ message: `You have already applied for the ${department} department at ${targetATI} using this NIC.` });
+        if (departments) {
+            try { parsedDepartments = JSON.parse(departments); } catch (e) { parsedDepartments = [departments]; }
+        }
+        if (req.body.departmentSubjects) {
+            try { parsedDepartmentSubjects = JSON.parse(req.body.departmentSubjects); } catch (e) {}
         }
 
-        // 2. CV PDF eka upload welada balanawa
+        // 1. CV PDF eka upload welada balanawa
         if (!req.file) {
             return res.status(400).json({ message: "Please upload your CV (PDF format)." });
         }
 
-        // 3. Aluth application eka save karanawa
-        const newApp = new Application({
-            ...req.body,
-            departments: [department], // Array ekak widihata save karanawa AdminDash eka break wenne nathi wenna
-            cvFile: req.file.filename
+        // 2. Base reference number
+        const baseNum = 'APP-' + Math.floor(1000 + Math.random() * 9000);
+        let referenceNumbers = [];
+        let createdApps = [];
+
+        // 3. Check if the user has already applied to this campus
+        const existingApp = await Application.findOne({
+            nic: nic,
+            targetATI: targetATI
         });
 
-        await newApp.save();
-        res.status(201).json({ message: "Application submitted successfully!" });
+        if (existingApp) {
+            return res.status(400).json({ message: `You have already applied to ${targetATI} using this NIC. Only one application is allowed per campus.` });
+        }
+
+        // 4. Split by department
+        for (const dept of parsedDepartments) {
+            const deptSubjects = parsedDepartmentSubjects.filter(ds => ds.department === dept);
+            const refNo = `${baseNum}-${dept}`;
+            
+            const newApp = new Application({
+                ...req.body,
+                departments: [dept],
+                departmentSubjects: deptSubjects,
+                cvFile: req.file.filename,
+                referenceNumber: refNo
+            });
+
+            createdApps.push(newApp);
+            referenceNumbers.push({ department: dept, ref: refNo });
+        }
+
+        // 4. Save all created applications
+        await Promise.all(createdApps.map(app => app.save()));
+
+        res.status(201).json({ 
+            message: "Application submitted successfully!",
+            referenceNumbers: referenceNumbers
+        });
     } catch (error) {
         console.error(error);
         res.status(500).json({ message: "Error submitting application" });
@@ -102,7 +131,7 @@ exports.updateApplicationStatus = async (req, res) => {
         const application = await Application.findByIdAndUpdate(
             req.params.id, 
             updateData, 
-            { new: true }
+            { returnDocument: 'after' }
         );
 
         if (!application) {

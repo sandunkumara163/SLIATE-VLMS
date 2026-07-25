@@ -1,5 +1,6 @@
 import React from 'react';
 import { Navigate } from 'react-router-dom';
+import Swal from 'sweetalert2';
 
 // Meka thama murakaraya (Gatekeeper)
 const ProtectedRoute = ({ children, allowedRoles }) => {
@@ -15,7 +16,7 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
   // 2. User ge role eka me page ekata galapenne nattam, Unauthorized page ekata hari Home ekata hari yawanawa
   if (allowedRoles && !allowedRoles.includes(user.role)) {
     // Unauthorized access ekak nam apita eka pennanna puluwan. Danata home ekata yawamu.
-    alert("Access Denied: You do not have permission to view this page.");
+    Swal.fire("Access Denied", "You do not have permission to view this page.", "error");
     return <Navigate to="/" replace />;
   }
 

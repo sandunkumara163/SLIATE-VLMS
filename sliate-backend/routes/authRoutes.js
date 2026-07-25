@@ -1,10 +1,11 @@
 const express = require('express');
 const router = express.Router();
 const authController = require('../controllers/authController');
-const Lecturer = require('../models/Lecturer');
+const User = require('../models/User');
 const Application = require('../models/Application');
 const AtiBranch = require('../models/AtiBranch');
 const settingsController = require('../controllers/settingsController');
+const Notification = require('../models/Notification');
 const multer = require('multer');
 const path = require('path');
 
@@ -31,10 +32,15 @@ router.put('/settings/gazette', upload.single('gazettePdf'), settingsController.
 router.post('/login', authController.login); // Login wenna
 router.post('/register', authController.createTestUser); // Test user kenek hadanna
 
+
+// Login logs ගන්න Route එක
+router.get('/login-logs', authController.getLoginLogs);
+router.delete('/login-logs', authController.deleteLoginLogs);
+
 // Get all users (Admin ta balanna)
 router.get('/users', async (req, res) => {
   try {
-    const users = await Lecturer.find().select('-password'); 
+    const users = await User.find().select('-password'); 
     res.status(200).json(users);
   } catch (error) {
     console.error("Error fetching users:", error);
@@ -45,9 +51,21 @@ router.get('/users', async (req, res) => {
 // 1. Delete User
 router.delete('/users/:id', async (req, res) => {
   try {
-    await Lecturer.findByIdAndDelete(req.params.id);
+    const { reason, hodName, ati, department } = req.body || {};
+    const user = await User.findById(req.params.id);
+    if (!user) return res.status(404).json({ message: 'User not found' });
+    
+    await Notification.create({
+      role: 'admin',
+      title: 'Lecturer Deleted',
+      message: `Lecturer ${user.name} (${user.email}) was deleted by HOD ${hodName || 'Admin'} from ${ati || 'System'} - ${department || 'System'}. Reason: ${reason || 'Admin Action'}`,
+      type: 'warning'
+    });
+
+    await User.findByIdAndDelete(req.params.id);
     res.status(200).json({ message: 'User deleted successfully' });
   } catch (error) {
+    console.error("Error deleting user:", error);
     res.status(500).json({ message: 'Error deleting user' });
   }
 });
@@ -55,11 +73,29 @@ router.delete('/users/:id', async (req, res) => {
 // 2. Suspend / Activate User (Disable/Enable)
 router.put('/users/:id/toggle-status', async (req, res) => {
   try {
-    const user = await Lecturer.findById(req.params.id);
+    const { reason, hodName, ati, department } = req.body || {};
+    const user = await User.findById(req.params.id);
     user.isActive = !user.isActive; // True nam False karanawa, False nam True karanawa
+    if (!user.isActive) {
+      user.suspendReason = reason || '';
+    } else {
+      user.suspendReason = '';
+    }
     await user.save();
+    
+    // Send notification if suspended
+    if (!user.isActive) {
+      await Notification.create({
+        role: 'admin',
+        title: 'Lecturer Suspended',
+        message: `Lecturer ${user.name} (${user.email}) was suspended by HOD ${hodName || 'Admin'} from ${ati || 'System'} - ${department || 'System'}. Reason: ${reason || 'Admin Action'}`,
+        type: 'warning'
+      });
+    }
+
     res.status(200).json({ message: `User ${user.isActive ? 'Activated' : 'Suspended'} successfully`, user });
   } catch (error) {
+    console.error("Error updating user status:", error);
     res.status(500).json({ message: 'Error updating user status' });
   }
 });
@@ -68,7 +104,7 @@ router.put('/users/:id/toggle-status', async (req, res) => {
 router.put('/users/:id', async (req, res) => {
   try {
     const { name, email, role, ati, department } = req.body;
-    const updatedUser = await Lecturer.findByIdAndUpdate(
+    const updatedUser = await User.findByIdAndUpdate(
       req.params.id, 
       { name, email, role, ati, department }, 
       { returnDocument: 'after' } 
@@ -95,6 +131,12 @@ router.get('/applications', async (req, res) => {
 // Meken kelinma authController eke thiyena function eka call wenawa
 // =========================================================
 router.put('/applications/:id/status', authController.updateApplicationStatus);
+
+// =========================================================
+// ALUTH: Interview Management Endpoint
+// =========================================================
+router.put('/applications/:id/interview', authController.updateInterviewStatus);
+router.put('/applications/:id/interview-schedule', authController.updateInterviewSchedule);
 
 // ==========================================
 // ATI BRANCHES API ROUTES

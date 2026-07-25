@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import ThemeToggle from '../components/ThemeToggle';
 import { useNavigate } from 'react-router-dom';
 
 function Vacancies() {
@@ -57,21 +58,21 @@ function Vacancies() {
   ];
 
   return (
-    <div style={{ backgroundColor: '#f9f9f9', minHeight: '100vh', paddingBottom: '50px', fontFamily: 'Arial, sans-serif' }}>
+    <div style={{ backgroundColor: 'var(--bg-primary)', minHeight: '100vh', paddingBottom: '50px', fontFamily: 'Arial, sans-serif' }}>
       
       <div style={{ padding: '20px', maxWidth: '85%', margin: '0 auto' }}>
-        <button onClick={() => navigate('/')} style={{ padding: '10px 20px', backgroundColor: '#fff', color: '#004080', border: '2px solid #004080', borderRadius: '5px', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <button onClick={() => navigate('/')} style={{ padding: '10px 20px', backgroundColor: 'var(--card-bg)', color: 'var(--text-primary)', border: '2px solid #004080', borderRadius: '5px', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '10px' }}>
           <span>⬅</span> Back to Home
         </button>
       </div>
 
-      <h1 style={{ textAlign: 'center', fontSize: '2.5rem', color: '#004080', marginTop: 0 }}>Visiting Lecturer Management System</h1>
+      <h1 style={{ textAlign: 'center', fontSize: '2.5rem', color: 'var(--text-primary)', marginTop: 0 }}>Visiting Lecturer Management System</h1>
       
       <div style={{ textAlign: 'center', backgroundColor: '#e0f2fe', padding: '15px', borderRadius: '8px', maxWidth: '60%', margin: '0 auto 2rem auto', border: '2px dashed #0284c7' }}>
-        <h3 style={{ fontSize: '1.4rem', margin: 0, color: '#0369a1' }}>
+        <h3 style={{ fontSize: '1.4rem', margin: 0, color: 'var(--accent-blue)' }}>
           Academic Year {gazetteData.year} - {gazetteData.semester}
         </h3>
-        <p style={{ margin: '5px 0 0 0', color: '#4b5563', fontWeight: 'bold' }}>Call for Visiting Lecturers</p>
+        <p style={{ margin: '5px 0 0 0', color: 'var(--text-secondary)', fontWeight: 'bold' }}>Call for Visiting Lecturers</p>
       </div>
 
       <div style={{ textAlign: 'center', margin: '2rem 0 3rem 0' }}>
@@ -87,9 +88,9 @@ function Vacancies() {
 
       <div style={{ maxWidth: '80%', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '30px' }}>
         
-        <div style={{ background: '#fff', borderLeft: '6px solid #d4af37', padding: '25px', borderRadius: '8px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
-          <h2 style={{ color: '#004080', marginTop: 0 }}>📌 Important Instructions</h2>
-          <ul style={{ color: '#4b5563', lineHeight: '1.8', fontSize: '1.05rem', paddingLeft: '20px' }}>
+        <div style={{ background: 'var(--card-bg)', borderLeft: '6px solid #d4af37', padding: '25px', borderRadius: '8px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
+          <h2 style={{ color: 'var(--text-primary)', marginTop: 0 }}>📌 Important Instructions</h2>
+          <ul style={{ color: 'var(--text-secondary)', lineHeight: '1.8', fontSize: '1.05rem', paddingLeft: '20px' }}>
             <li><strong>Closing Date:</strong> Applications must be submitted on or before <strong style={{color: '#dc2626'}}>{gazetteData.closingDate}</strong>.</li>
             <li><strong>Submission Method:</strong> Send duly completed applications by registered post to the relevant ATI and email a copy to <strong>visitinglec@sliate.ac.lk</strong>.</li>
             <li><strong>Priority:</strong> Given to qualified degree holders from the District/Province of the relevant ATI.</li>
@@ -97,22 +98,22 @@ function Vacancies() {
           </ul>
         </div>
 
-        <div style={{ background: '#fff', padding: '25px', borderRadius: '8px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
-          <h2 style={{ color: '#004080', marginTop: 0 }}>💰 Approved Payment Rates (Per Hour)</h2>
+        <div style={{ background: 'var(--card-bg)', padding: '25px', borderRadius: '8px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
+          <h2 style={{ color: 'var(--text-primary)', marginTop: 0 }}>💰 Approved Payment Rates (Per Hour)</h2>
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
               <thead>
-                <tr style={{ background: '#f1f5f9', borderBottom: '2px solid #cbd5e1' }}>
-                  <th style={{ padding: '15px', color: '#1e293b' }}>Qualification Category</th>
-                  <th style={{ padding: '15px', color: '#1e293b', whiteSpace: 'nowrap' }}>Allowance</th>
+                <tr style={{ background: 'var(--bg-secondary)', borderBottom: '2px solid var(--border-color)' }}>
+                  <th style={{ padding: '15px', color: 'var(--text-primary)' }}>Qualification Category</th>
+                  <th style={{ padding: '15px', color: 'var(--text-primary)', whiteSpace: 'nowrap' }}>Allowance</th>
                 </tr>
               </thead>
               <tbody>
                 {/* WENAS KALA: Database eken ena rates map karanawa */}
                 {gazetteData.paymentRates.map((rateObj, idx) => (
-                  <tr key={idx} style={{ borderBottom: '1px solid #e2e8f0' }}>
-                    <td style={{ padding: '15px', color: '#475569' }}>{rateObj.criteria}</td>
-                    <td style={{ padding: '15px', fontWeight: 'bold', color: '#0f172a' }}>{rateObj.rate}</td>
+                  <tr key={idx} style={{ borderBottom: '1px solid var(--border-color)' }}>
+                    <td style={{ padding: '15px', color: 'var(--text-secondary)' }}>{rateObj.criteria}</td>
+                    <td style={{ padding: '15px', fontWeight: 'bold', color: 'var(--text-primary)' }}>{rateObj.rate}</td>
                   </tr>
                 ))}
               </tbody>
@@ -120,32 +121,32 @@ function Vacancies() {
           </div>
         </div>
 
-        <div style={{ background: '#fff', padding: '25px', borderRadius: '8px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
-          <h2 style={{ color: '#004080', marginTop: 0 }}>🎓 Available Study Programmes</h2>
+        <div style={{ background: 'var(--card-bg)', padding: '25px', borderRadius: '8px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
+          <h2 style={{ color: 'var(--text-primary)', marginTop: 0 }}>🎓 Available Study Programmes</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '15px' }}>
             {programmes.map((prog, idx) => (
-              <div key={idx} style={{ background: '#f8fafc', padding: '12px 15px', borderRadius: '6px', border: '1px solid #e2e8f0', color: '#334155', fontWeight: '500', fontSize: '0.95rem' }}>
+              <div key={idx} style={{ background: 'var(--bg-primary)', padding: '12px 15px', borderRadius: '6px', border: '1px solid var(--border-color)', color: 'var(--text-primary)', fontWeight: '500', fontSize: '0.95rem' }}>
                 <i className="fas fa-check-circle" style={{ color: '#22c55e', marginRight: '8px' }}></i> {prog}
               </div>
             ))}
           </div>
         </div>
 
-        <div style={{ background: '#fff', padding: '25px', borderRadius: '8px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
-          <h2 style={{ color: '#004080', marginTop: 0 }}>🏢 ATI Branches & Contact Numbers</h2>
+        <div style={{ background: 'var(--card-bg)', padding: '25px', borderRadius: '8px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
+          <h2 style={{ color: 'var(--text-primary)', marginTop: 0 }}>🏢 ATI Branches & Contact Numbers</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '15px' }}>
             {atis.map((ati, idx) => (
-              <div key={idx} style={{ background: '#e0f2fe', padding: '15px', borderRadius: '6px', borderLeft: '4px solid #0284c7' }}>
-                <h4 style={{ margin: '0 0 5px 0', color: '#0c4a6e' }}>{ati.name}</h4>
-                <p style={{ margin: 0, color: '#0284c7', fontSize: '0.9rem', fontWeight: 'bold' }}>📞 {ati.phone}</p>
+              <div key={idx} style={{ background: 'var(--card-bg)', padding: '15px', borderRadius: '6px', borderLeft: '4px solid #0284c7' }}>
+                <h4 style={{ margin: '0 0 5px 0', color: 'var(--text-primary)' }}>{ati.name}</h4>
+                <p style={{ margin: 0, color: 'var(--accent-blue)', fontSize: '0.9rem', fontWeight: 'bold' }}>📞 {ati.phone}</p>
               </div>
             ))}
           </div>
         </div>
 
-        <div style={{ textAlign: 'center', margin: '20px 0', padding: '40px', background: '#001f4d', borderRadius: '12px', boxShadow: '0 4px 15px rgba(0,0,0,0.2)' }}>
+        <div style={{ textAlign: 'center', margin: '20px 0', padding: '40px', background: 'var(--card-bg)', borderRadius: '12px', boxShadow: '0 4px 15px rgba(0,0,0,0.2)' }}>
           <h2 style={{ color: '#d4af37', marginTop: 0, fontSize: '1.8rem' }}>View Full Gazette Document</h2>
-          <p style={{ color: '#e2e8f0', marginBottom: '25px', fontSize: '1.1rem' }}>Please download and read the official gazette for complete terms and conditions before applying.</p>
+          <p style={{ color: 'var(--border-color)', marginBottom: '25px', fontSize: '1.1rem' }}>Please download and read the official gazette for complete terms and conditions before applying.</p>
           <a 
             href={gazetteData.pdfUrl} 
             target="_blank" 

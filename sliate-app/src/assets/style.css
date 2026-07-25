@@ -1,6 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
 /* Reset & Variables */
+
+
 :root {
   --primary: #001f4d;
   --primary-light: #003377;
@@ -13,6 +15,16 @@
   --shadow-sm: 0 4px 6px rgba(0,0,0,0.05);
   --shadow-md: 0 10px 30px rgba(0,0,0,0.1);
   --shadow-lg: 0 20px 40px rgba(0,31,77,0.15);
+}
+
+:root[data-theme='dark'] {
+  --bg-color: #0b1121;
+  
+  --text-dark: #f8fafc;
+  --text-light: #94a3b8;
+  --shadow-sm: 0 4px 6px rgba(0,0,0,0.3);
+  --shadow-md: 0 10px 30px rgba(0,0,0,0.4);
+  --shadow-lg: 0 20px 40px rgba(0,0,0,0.5);
 }
 
 * {
@@ -241,7 +253,7 @@ body {
 }
 
 .stat-card {
-  background: var(--white);
+  background: var(--card-bg);
   padding: 2rem 3rem;
   border-radius: 20px;
   box-shadow: var(--shadow-lg);
@@ -304,7 +316,7 @@ body {
 }
 
 .quick-card {
-  background: var(--white);
+  background: var(--card-bg);
   padding: 1.5rem;
   border-radius: 16px;
   text-decoration: none;
@@ -545,12 +557,12 @@ body {
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  background: linear-gradient(135deg, #f4f7f6 0%, #e0e5ec 100%);
+  background: var(--bg-color);
   padding-top: 80px;
 }
 
 .loginfrm {
-  background: var(--white);
+  background: var(--card-bg);
   padding: 3rem;
   border-radius: 20px;
   box-shadow: var(--shadow-lg);
@@ -561,7 +573,7 @@ body {
 }
 
 .login-header { text-align: center; margin-bottom: 2rem; }
-.login-header h2 { color: var(--primary); font-size: 2rem; margin-bottom: 0.5rem; }
+.login-header h2 { color: var(--text-dark); font-size: 2rem; margin-bottom: 0.5rem; }
 .login-header p { color: var(--text-light); font-size: 0.95rem; margin-bottom: 0; }
 
 .error-alert {
@@ -569,19 +581,19 @@ body {
 }
 
 .input-group { margin-bottom: 1.5rem; }
-.input-group label { display: block; font-weight: 600; color: var(--primary); margin-bottom: 0.5rem; font-size: 0.9rem; }
+.input-group label { display: block; font-weight: 600; color: var(--text-dark); margin-bottom: 0.5rem; font-size: 0.9rem; }
 .input-icon { position: relative; display: flex; align-items: center; }
 .input-icon i { position: absolute; left: 15px; color: #aaa; }
 .input-icon input, .input-icon select {
-  width: 100%; padding: 12px 15px 12px 40px; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 1rem; transition: all 0.3s ease; background-color: #f8fafc;
-}
+  width: 100%; padding: 12px 15px 12px 40px; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 1rem; transition: all 0.3s ease; background-color: var(--bg-color);
+ color: var(--text-dark); }
 .input-icon input:focus, .input-icon select:focus {
-  outline: none; border-color: var(--gold); background-color: var(--white); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+  outline: none; border-color: var(--gold); background-color: var(--card-bg); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
 }
 
 .login-options { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; font-size: 0.9rem; }
 .checkbox-container { display: flex; align-items: center; gap: 8px; color: var(--text-light); cursor: pointer; }
-.forgot-psw { color: var(--primary); text-decoration: none; font-weight: 600; transition: color 0.3s; }
+.forgot-psw { color: var(--gold); text-decoration: none; font-weight: 600; transition: color 0.3s; }
 .forgot-psw:hover { color: var(--gold); }
 
 .btn-group2 { display: flex; gap: 15px; }
@@ -659,20 +671,6 @@ body {
     margin-top: auto; margin-bottom: 20px; background: #d4af37; color: #001f4d !important; text-align: center; padding: 15px; border-radius: 8px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;
 }
 
-/* =========================================
-   DESKTOP NAVBAR SPACING & OVERRIDES
-========================================= */
-@media (min-width: 769px) {
-  .nav-btn-container {
-    margin-left: 2.5rem; 
-  }
-  .nav-mobile-header, .mobile-menu-icon {
-      display: none !important; /* Desktop ekedi aniwa hidden */
-  }
-  .nav-links, .nav-btn-container {
-      display: flex !important; /* Desktop ekedi aniwa visible */
-  }
-}
 
 
 /* ==========================================
@@ -717,6 +715,32 @@ body {
     .hero-content { padding: 0 15px; }
     .about-modern { flex-direction: column-reverse !important; }
     .about-image img { width: 100% !important; }
+
+    /* Touch-friendly sizing */
+    .btn-primary, .btn-secondary, .login-btn-modern {
+        min-height: 48px;
+        padding: 12px 24px !important;
+        font-size: 1rem;
+    }
+
+    input, textarea, select {
+        font-size: 16px !important;
+        min-height: 44px !important;
+        padding: 12px;
+    }
+
+    .about-text h2 {
+        font-size: 1.8rem;
+    }
+
+    .about-text p {
+        font-size: 0.95rem;
+    }
+
+    .container {
+        width: 95% !important;
+        padding: 0 10px !important;
+    }
 }
 
 /* =========================================
@@ -740,4 +764,106 @@ body {
   .nav-links, .nav-btn-container {
       display: flex !important; /* Links tika desktop ekedi pennanawa */
   }
+}
+
+/* Extra small screens (max-width: 480px) */
+@media (max-width: 480px) {
+    body {
+        font-size: 14px;
+    }
+
+    .navbar {
+        padding: 0.8rem 0;
+    }
+
+    .nav-logo {
+        height: 40px;
+    }
+
+    /* Hero section scaling */
+    .hero-section {
+        height: 70vh;
+    }
+
+    .badge {
+        font-size: 0.75rem;
+        padding: 0.4rem 1rem;
+    }
+
+    .hero-title {
+        font-size: 1.5rem !important;
+        line-height: 1.3;
+    }
+
+    .hero-subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .btn-primary, .btn-secondary {
+        padding: 0.75rem 1.5rem !important;
+        font-size: 0.9rem;
+        min-height: 44px;
+    }
+
+    /* Floating stats mobile view */
+    .floating-stats {
+        gap: 0.8rem;
+    }
+
+    .stat-card {
+        min-width: 100% !important;
+        padding: 1.5rem;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .stat-card h2 {
+        font-size: 1.8rem;
+    }
+
+    /* About section */
+    .about-text h2 {
+        font-size: 1.5rem;
+    }
+
+    .about-text p {
+        font-size: 0.85rem;
+        line-height: 1.5;
+    }
+
+    /* Grid layouts */
+    .quick-access-grid,
+    .gallery-modern,
+    .footer-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px;
+    }
+
+    .bento-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px;
+    }
+
+    .bento-item {
+        height: 200px !important;
+    }
+
+    /* Touch targets */
+    button, a[role=\"button\"] {
+        min-height: 44px !important;
+        padding: 10px 12px !important;
+    }
+
+    input, textarea, select {
+        font-size: 16px !important;
+        min-height: 44px !important;
+        padding: 10px 12px;
+    }
+
+    .container {
+        width: 95% !important;
+        padding: 0 8px !important;
+    }
 }
